@@ -1,0 +1,36 @@
+[package]
+name = "text-spanmap"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["faizanali2k05"]
+description = "UTF-8 byte span mapping through composable multilingual text transformations"
+repository = "https://github.com/faizanali2k05/text-spanmap"
+homepage = "https://github.com/faizanali2k05/text-spanmap"
+documentation = "https://docs.rs/text-spanmap"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+keywords = ["unicode", "offsets", "normalization", "nlp", "urdu"]
+categories = ["text-processing", "internationalization"]
+include = ["/src/", "/tests/", "/benches/", "/examples/", "/README.md", "/CHANGELOG.md", "/LICENSE-*"]
+
+[features]
+default = ["unicode"]
+unicode = ["dep:unicode-normalization", "dep:unicode-segmentation"]
+urdu = ["dep:urdu-text"]
+sentences = ["dep:sentencize"]
+
+[dependencies]
+unicode-normalization = { version = "0.1", optional = true }
+unicode-segmentation = { version = "1.12", optional = true }
+urdu-text = { version = "0.1.1", optional = true }
+sentencize = { version = "0.1.1", optional = true }
+
+[[example]]
+name = "urdu_sentences"
+required-features = ["urdu", "sentences"]
+
+[[bench]]
+name = "spanmap"
+harness = false
+required-features = ["unicode"]
